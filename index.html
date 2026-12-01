@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow | Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            FocusFlow
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="#tasks" class="nav-link">
+                <span>✓</span> My Tasks
+            </a>
+            <a href="#focus" class="nav-link">
+                <span>◷</span> Focus Timer
+            </a>
+            <a href="#goals" class="nav-link">
+                <span>◎</span> Daily Goals
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="tip-card">
+                <span>💡</span>
+                <h4>Stay Focused!</h4>
+                <p>Small progress every day leads to big results.</p>
+            </div>
+
+            <button id="themeBtn" class="theme-btn">
+                <span id="themeIcon">☾</span>
+                <span id="themeText">Dark Mode</span>
+            </button>
+
+            <div class="profile">
+                <div class="avatar">U</div>
+                <div>
+                    <strong>My Workspace</strong>
+                    <small>Personal Account</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p id="currentDate">Welcome back!</p>
+            </div>
+
+            <div class="header-right">
+                <span class="status">● Your productivity space</span>
+                <div class="avatar">U</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <div class="welcome">
+                <div>
+                    <span class="welcome-tag">YOUR DAILY WORKSPACE</span>
+                    <h1>Make today count! <span>✦</span></h1>
+                    <p>Stay organized, focus on your goals, and get things done.</p>
+                </div>
+                <img
+                    class="welcome-image"
+                    src="images/focus-workspace.svg"
+                    alt="Illustration of a person working at a desk"
+                >
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Tasks</span>
+                        <span class="stat-icon purple">▦</span>
+                    </div>
+                    <h2 id="totalTasks">0</h2>
+                    <p>Tasks created</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+                    <h2 id="completedTasks">0</h2>
+                    <p>Tasks completed</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+                    <h2 id="pendingTasks">0</h2>
+                    <p>Tasks remaining</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Focus Sessions</span>
+                        <span class="stat-icon blue">⚡</span>
+                    </div>
+                    <h2 id="focusSessions">0</h2>
+                    <p>Sessions completed</p>
+                </div>
+
+            </div>
+
+            <!-- MAIN GRID -->
+            <div class="content-grid">
+
+                <!-- TASK SECTION -->
+                <section id="tasks" class="panel task-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>My Tasks</h3>
+                            <p>Manage your daily activities</p>
+                        </div>
+                        <span class="heading-icon">✓</span>
+                    </div>
+
+                    <form id="taskForm" class="task-form">
+
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="What needs to be done?"
+                            maxlength="100"
+                            required
+                        >
+
+                        <select id="taskPriority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+
+                        <button type="submit" class="add-btn">+ Add</button>
+
+                    </form>
+
+                    <div class="task-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+
+                    <div id="taskList" class="task-list">
+                        <div class="empty-state">
+                            <span>📝</span>
+                            <p>No tasks yet. Add your first task!</p>
+                        </div>
+                    </div>
+
+                    <div class="task-footer">
+                        <span id="taskSummary">0 tasks</span>
+                        <button id="clearCompleted">Clear completed</button>
+                    </div>
+
+                </section>
+
+                <!-- POMODORO TIMER -->
+                <section id="focus" class="panel timer-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Focus Timer</h3>
+                            <p>Concentrate on your work</p>
+                        </div>
+                        <span class="heading-icon">◷</span>
+                    </div>
+
+                    <div class="timer-tabs">
+                        <button class="timer-tab active" data-time="25" data-mode="Focus">
+                            Focus
+                        </button>
+                        <button class="timer-tab" data-time="5" data-mode="Short Break">
+                            Short Break
+                        </button>
+                        <button class="timer-tab" data-time="15" data-mode="Long Break">
+                            Long Break
+                        </button>
+                    </div>
+
+                    <div class="timer-circle" id="timerCircle">
+                        <div class="timer-inner">
+                            <span id="timerMode">Focus Time</span>
+                            <h1 id="timerDisplay">25:00</h1>
+                            <small>Stay productive ✦</small>
+                        </div>
+                    </div>
+
+                    <div class="timer-controls">
+                        <button id="startTimer" class="start-btn">▶ Start</button>
+                        <button id="resetTimer" class="reset-btn">↻ Reset</button>
+                    </div>
+
+                    <p class="timer-note">
+                        Take breaks to keep your mind fresh.
+                    </p>
+
+                </section>
+
+            </div>
+
+            <!-- LOWER GRID -->
+            <div class="content-grid lower-grid">
+
+                <!-- DAILY GOALS -->
+                <section id="goals" class="panel goals-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Daily Goals</h3>
+                            <p>Track your daily achievements</p>
+                        </div>
+                        <span class="heading-icon">◎</span>
+                    </div>
+
+                    <div class="goal-input">
+                        <input
+                            type="text"
+                            id="goalInput"
+                            placeholder="Add a daily goal..."
+                            maxlength="80"
+                        >
+                        <button id="addGoalBtn">+</button>
+                    </div>
+
+                    <div id="goalList" class="goal-list"></div>
+
+                    <div class="goal-progress">
+                        <div class="progress-info">
+                            <span>Overall Progress</span>
+                            <strong id="goalPercentage">0%</strong>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="goalProgressBar"></div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- PRODUCTIVITY OVERVIEW -->
+                <section class="panel overview-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Productivity Overview</h3>
+                            <p>Your task completion progress</p>
+                        </div>
+                        <span class="heading-icon">↗</span>
+                    </div>
+
+                    <div class="overview-number">
+                        <h1 id="completionRate">0%</h1>
+                        <span>Completion Rate</span>
+                    </div>
+
+                    <div class="progress-bar big-progress">
+                        <div id="completionBar"></div>
+                    </div>
+
+                    <div class="overview-details">
+                        <div>
+                            <span class="dot purple-dot"></span>
+                            Completed
+                            <strong id="overviewCompleted">0</strong>
+                        </div>
+                        <div>
+                            <span class="dot orange-dot"></span>
+                            Pending
+                            <strong id="overviewPending">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="motivation">
+                        <img
+                            class="motivation-image"
+                            src="images/daily-progress.svg"
+                            alt=""
+                        >
+                        <p id="motivationText">
+                            Every small step brings you closer to your goals!
+                        </p>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 FocusFlow. Designed for better productivity.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
